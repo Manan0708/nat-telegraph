@@ -1,0 +1,36 @@
+# A NeMo Agent Toolkit ReAct agent that checks a supplier payment before it is released,
+# buying each fact from Telegraph's ranked providers. Needs NVIDIA_API_KEY (build.nvidia.com)
+# for the NIM model and TELEGRAPH_AGENT_KEY for the agent wallet (Sepolia test USDC in escrow).
+#   nat run --config_file configs/procurement-agent.yml --input "..."
+functions:
+  telegraph_ask:
+    _type: telegraph_ask
+    max_per_call_usd: 0.05
+    budget_usd: 0.30
+    receipts_path: telegraph-receipts.jsonl
+    related_miners: []
+  telegraph_second_opinion:
+    _type: telegraph_second_opinion
+    max_per_call_usd: 0.05
+    budget_usd: 0.30
+    receipts_path: telegraph-receipts.jsonl
+    related_miners: []
+  current_datetime:
+    _type: current_datetime
+
+llms:
+  nim_llm:
+    _type: nim
+    model_name: meta/llama-3.3-70b-instruct
+    temperature: 0.0
+
+workflow:
+  _type: react_agent
+  tool_names: [telegraph_ask, telegraph_second_opinion, current_datetime]
+  llm_name: nim_llm
+  verbose: true
+  max_iterations: 8
+  additional_instructions: >-
+    You approve or hold supplier payments. Buy each fact you rely on from Telegraph and cite
+    the provider and receipt hash. Never use a result whose 'usable' is false. If a fact you
+    need cannot be verified, answer HOLD and say which fact is missing.

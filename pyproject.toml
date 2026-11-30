@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nat-telegraph"
+version = "0.1.0"
+description = "NeMo Agent Toolkit tools that buy independently ranked intelligence on Telegraph, with spend caps, receipts and evidence checks"
+requires-python = ">=3.11"
+dependencies = ["nvidia-nat>=1.9", "eth-account>=0.13", "httpx>=0.27"]
+
+[project.entry-points."nat.components"]
+nat_telegraph = "nat_telegraph.register"
+
+[tool.setuptools.packages.find]
+where = ["src"]
