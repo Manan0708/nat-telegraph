@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import statistics
 import time
 from typing import Any
@@ -41,9 +42,37 @@ NUMERIC_KEYS = ("converted_amount", "result", "amount", "price_usd", "price", "v
 MATCH_KEYS = ("matched", "is_match", "match", "sanctioned", "is_sanctioned", "listed", "hit", "found")
 
 
-def extract(result: Any, expect: float | bool) -> float | bool | None:
+EVAL_KEYS = ("correct", "is_correct", "accurate", "is_accurate", "passed", "pass", "valid", "supported", "factual")
+EVAL_WORDS = {"correct": True, "accurate": True, "pass": True, "supported": True, "true": True, "valid": True,
+              "incorrect": False, "inaccurate": False, "fail": False, "unsupported": False, "false": False,
+              "invalid": False, "wrong": False}
+
+
+def _strings(o: Any) -> list[str]:
+    if isinstance(o, str):
+        return [o]
+    if isinstance(o, dict):
+        return [t for v in o.values() for t in _strings(v)]
+    if isinstance(o, list):
+        return [t for v in o for t in _strings(v)]
+    return []
+
+
+def extract(result: Any, expect: float | bool | str, check: str = "") -> float | bool | str | None:
     """The answer's value for this task, or None when it cannot be read."""
     if not isinstance(result, dict):
+        return None
+    if isinstance(expect, str):
+        text = " ".join(_strings(result))
+        return text if text.strip() else None
+    if check == "eval":
+        for k in EVAL_KEYS:
+            if isinstance(result.get(k), bool):
+                return result[k]
+        for k in ("verdict", "label", "result", "assessment"):
+            v = result.get(k)
+            if isinstance(v, str) and v.strip().lower() in EVAL_WORDS:
+                return EVAL_WORDS[v.strip().lower()]
         return None
     if isinstance(expect, bool):
         for k in MATCH_KEYS:
@@ -61,9 +90,12 @@ def extract(result: Any, expect: float | bool) -> float | bool | None:
     return float(nums[0]) if len(nums) == 1 else None
 
 
-def judge(got: float | bool | None, expect: float | bool, tol: float) -> str:
+def judge(got: Any, expect: Any, tol: float) -> str:
     if got is None:
         return "unreadable"
+    if isinstance(expect, str):
+        flags = re.IGNORECASE if len(expect) > 2 else 0  # one-letter symbols are case-sensitive
+        return "correct" if re.search(rf"\b{re.escape(expect)}\b", got, flags) else "wrong"
     if isinstance(expect, bool):
         return "correct" if got is expect else "wrong"
     return "correct" if abs(got - expect) <= tol * abs(expect) else "wrong"
@@ -84,13 +116,13 @@ def run(workload: dict[str, Any], client: TelegraphClient) -> dict[str, Any]:
                 outcome = "unusable"
                 got = None
             else:
-                got = extract(a["result"], expect)
+                got = extract(a["result"], expect, task.get("check", ""))
                 outcome = judge(got, expect, task.get("tolerance", 0.01))
             rows.append({
                 "task": task["id"], "intent": task["intent"], "provider": provider,
                 "served_by": a["miner_id"], "served_by_name": a["miner_name"],
                 "related_party": a["related_party"], "outcome": outcome,
-                "expected": expect, "got": got, "problem": a["problem"],
+                "expected": expect, "got": got if not isinstance(got, str) else got[:300], "problem": a["problem"],
                 "latency_ms": a["duration_ms"], "cost_usd": a["cost_usd"] or 0.0,
                 "receipt_hash": (a["receipt"] or {}).get("receipt_hash"), "result": a["result"],
             })
@@ -141,8 +173,15 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--budget", type=float, default=0.5)
     ap.add_argument("--related", default="", help="comma-separated provider ids you operate")
+    ap.add_argument("--only", default="", help="comma-separated task:provider pairs or task ids to run")
     a = ap.parse_args()
     wl = json.load(open(a.workload))
+    if a.only:
+        keep = [x.split(":") for x in a.only.split(",")]
+        for t in wl["tasks"]:
+            ps = [k[1] for k in keep if k[0] == t["id"] and len(k) == 2]
+            t["providers"] = ps or (t["providers"] if [t["id"]] in keep else [])
+        wl["tasks"] = [t for t in wl["tasks"] if t["providers"]]
     client = TelegraphClient.from_env(budget_usd=a.budget, receipts_path=a.out.replace(".json", "-receipts.jsonl"),
                                       related_miners=tuple(x for x in a.related.split(",") if x))
     report = run(wl, client)
