@@ -80,11 +80,16 @@ def _ask_fn(cfg: TelegraphAskConfig, direct: bool):
 
 _DESC = (
     "Buy an answer from Telegraph, a network of independently ranked intelligence providers. "
-    "Arguments: intent (a Telegraph intent id such as CRYPTO_PRICE_USD, FX_RATE_GENERAL, "
-    "SSL_CERT_CHECK_GENERAL, SANCTIONS_SCREEN_GENERAL), request_json (a JSON object of that "
-    "intent's params, or {\"query\": \"...\"} for a plain question). Returns the result, the "
-    "provider, the cost, a receipt hash and 'usable'. If usable is false, do not rely on the "
-    "result: rebuy from another provider or say the fact could not be verified.")
+    "Arguments: intent (an exact Telegraph intent id) and request_json (a JSON object of that intent's "
+    "params). Common intents: SANCTIONS_SCREENING_MATCH_GENERAL {\"name\": ...}; "
+    "CURRENCY_EXCHANGE_CONVERT {\"amount\": n, \"from_currency\": \"USD\", \"to_currency\": \"CNY\"}; "
+    "CRYPTO_PRICE_USD {\"symbol\": \"BTC\"}; SSL_VERIFICATION_CERT {\"domain\": ...}. Add \"query\": a plain "
+    "question, to any request. Returns the result, the provider, the cost, a receipt hash and 'usable'. "
+    "If usable is false, do not rely on the result: rebuy from another provider or say the fact could not be verified.")
+
+
+def _describe(cfg: TelegraphAskConfig) -> str:
+    return _DESC + (f" Allowed intents: {', '.join(cfg.intents)}." if cfg.intents else "")
 
 
 @register_function(config_type=TelegraphAskConfig)
@@ -94,7 +99,7 @@ async def telegraph_ask(cfg: TelegraphAskConfig, _builder: Builder):
     async def _ask(intent: str, request_json: str = "{}") -> str:
         return await fn(intent, request_json)
 
-    yield FunctionInfo.from_fn(_ask, description=_DESC)
+    yield FunctionInfo.from_fn(_ask, description=_describe(cfg))
 
 
 class TelegraphSecondConfig(TelegraphAskConfig, name="telegraph_second_opinion"):

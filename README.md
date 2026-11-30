@@ -58,7 +58,19 @@ These calls went through NAT's own `WorkflowBuilder`, not a mock. The receipts a
 | SSL_VERIFICATION_CERT (siemens.com) | none ranked; the node answered with a generic model | $0 | Free text ("as of my last update…"). Gate: **not usable**. |
 | Any intent at `max_per_call_usd: 0.001` | none | none | Not bought: price $0.0100 is above the cap. |
 
-Not yet tested: a full `nat run` with the NIM model. It needs an `NVIDIA_API_KEY`.
+### Full agent run (1 Dec 2026, 05:13 IST): NVIDIA Nemotron + Telegraph
+
+The agent ran with `nat run`, using `nvidia/nemotron-3.5-lightning-30b-a3b` as a NIM model and the input "Should we release a 2,500 USD payment to Rosoboronexport, invoiced in CNY?":
+
+1. The agent bought SANCTIONS_SCREENING_MATCH_GENERAL. The answer was `matched: true`, on the OFAC SDN, OFAC Consolidated and UN Security Council lists.
+2. The agent bought CURRENCY_EXCHANGE_CONVERT. The answer was 16,631.17 CNY.
+3. The agent answered **HOLD**, citing both receipt hashes.
+
+Both answers came from 20260828, **our own miner (related party)**, because the router ranked it first. The answer is in `examples/nat-run-answer-2026-12-01.txt` and the receipts are in `examples/nat-run-receipts-2026-12-01.jsonl`.
+
+There was an earlier run without the intent allow-list. In it, the model guessed the id `SANCTIONS_SCREEN_GENERAL`, paid $0.01 for an unrelated chat-feed answer, and the gate marked that answer not usable. The agent still answered HOLD. Since then, the config lists the exact intents, and any other id is refused before paying.
+
+ReAct agents get empty output from Nemotron 3.5 reasoning models, so the example uses `tool_calling_agent`.
 
 ## Tests
 

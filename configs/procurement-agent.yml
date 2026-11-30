@@ -9,28 +9,30 @@ functions:
     budget_usd: 0.30
     receipts_path: telegraph-receipts.jsonl
     related_miners: []
+    intents: [SANCTIONS_SCREENING_MATCH_GENERAL, CURRENCY_EXCHANGE_CONVERT, CRYPTO_PRICE_USD, SSL_VERIFICATION_CERT]
   telegraph_second_opinion:
     _type: telegraph_second_opinion
     max_per_call_usd: 0.05
     budget_usd: 0.30
     receipts_path: telegraph-receipts.jsonl
     related_miners: []
+    intents: [SANCTIONS_SCREENING_MATCH_GENERAL, CURRENCY_EXCHANGE_CONVERT, CRYPTO_PRICE_USD, SSL_VERIFICATION_CERT]
   current_datetime:
     _type: current_datetime
 
 llms:
   nim_llm:
     _type: nim
-    model_name: meta/llama-3.3-70b-instruct
+    model_name: nvidia/nemotron-3.5-lightning-30b-a3b
     temperature: 0.0
+    max_tokens: 4096
 
 workflow:
-  _type: react_agent
+  _type: tool_calling_agent
   tool_names: [telegraph_ask, telegraph_second_opinion, current_datetime]
   llm_name: nim_llm
   verbose: true
-  max_iterations: 8
-  additional_instructions: >-
+  system_prompt: >-
     You approve or hold supplier payments. Buy each fact you rely on from Telegraph and cite
     the provider and receipt hash. Never use a result whose 'usable' is false. If a fact you
     need cannot be verified, answer HOLD and say which fact is missing.
