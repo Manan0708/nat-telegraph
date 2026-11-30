@@ -65,3 +65,18 @@ Not yet tested: a full `nat run` with the NIM model. It needs an `NVIDIA_API_KEY
 ```sh
 PYTHONPATH=src python -m pytest tests
 ```
+
+## Provider benchmark (use case #22)
+
+`python -m nat_telegraph.benchmark --workload workloads/finance-ops.json --out results/X.json --related <your ids>`
+
+The benchmark buys each task in a business workload from the router's top pick and from named providers. It checks every answer against a truth fetched independently at run time: ECB rates via Frankfurter, Coinbase spot prices, and labels from the OFAC SDN list. For each provider it reports how many tasks it fulfilled correctly, how many answers were wrong or unusable, its median latency, the money spent, and **its cost per correctly fulfilled task**.
+
+### Run of 1 Dec 2026 (23:16 UTC on 30 Nov), Sepolia, 33 paid asks at about $0.31
+
+The full table is in `results/finance-ops-2026-12-01.md`. The rows and receipts are next to it.
+
+- **The router sent all 6 tasks to 20260828.** That is our own miner, a related party, and it was correct on 6 of 6. ChainSight (302) was also correct on 6 of 6.
+- **TxLens (9002) screened Rosoboronexport as `matched: false`.** The entity is on the OFAC SDN list as ROSOBORONEKSPORT OAO. That is a missed sanctioned entity. The evidence gate refused the answer because most of its fields were empty, so an agent using this package would not have acted on it.
+- **Cp Coinbase (190069) answered an ETH price request with BTC's price** ($59,552). The extractor counted it as unreadable, not usable. Strictly, it is a wrong answer. For BTC, Cp Coinbase was not reachable directly, so nothing was charged.
+- **OFAC SDN Entity Screen (78021)** returned a mostly empty answer for Siemens AG. The gate refused it.
