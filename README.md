@@ -31,7 +31,7 @@ Payment uses the node's escrow scheme. The wallet deposits test USDC once. Each 
 
 ```sh
 pip install "nvidia-nat[langchain]>=1.9"
-pip install -e integrations/nat-telegraph
+pip install -e .
 nat info components -t function | grep telegraph   # telegraph_ask, telegraph_second_opinion
 ```
 
@@ -40,7 +40,7 @@ nat info components -t function | grep telegraph   # telegraph_ask, telegraph_se
 ```sh
 export TELEGRAPH_AGENT_KEY=0x...   # agent wallet, Sepolia test USDC deposited in escrow
 export NVIDIA_API_KEY=nvapi-...    # build.nvidia.com, for the NIM model
-nat run --config_file integrations/nat-telegraph/configs/procurement-agent.yml \
+nat run --config_file configs/procurement-agent.yml \
   --input "Release a 2,500 USD payment to Rosoboronexport, invoiced in CNY? Check sanctions and convert the amount."
 ```
 
