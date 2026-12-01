@@ -123,3 +123,28 @@ What the specialists said:
 - **ChainSight (302)** returned empty fields every time.
 
 Full table: `results/sla-assurance-2026-12-02.md`.
+
+## Retail and pharmacy network continuity (Statseeker use cases #39 Walmart, #40 CVS)
+
+`python -m nat_telegraph.continuity --scenario continuity/walmart.json --out results/X.json`
+
+For each network incident the agent:
+
+1. maps the incident to the business capability it hits (payments, prescriptions, fulfilment, inventory, ...);
+2. buys live external checks through Telegraph on any public service involved, and has a second provider confirm any failure before acting on it;
+3. scores business impact and ranks the recovery queue;
+4. scores that ranking against the order an operator wrote down before the run.
+
+**Run of 2 Dec 2026** (Sepolia, test USDC, $0.04). The incidents are **simulated** Statseeker-style telemetry (no Walmart or CVS data is used). The external checks are **real**, against walmart.com and cvs.com.
+
+| Estate | Recovery queue (agent) | Against the expected order |
+|---|---|---|
+| Retailer (#39) | 1 POS slow at 37 stores (payments) · 2 DC uplink errors (fulfilment) · 3 scanner VLAN in 3 stores (inventory) · 4 guest Wi-Fi · 5 "walmart.com checkout errors" alarm | 3/5 exact, 9/10 pairs in order |
+| Pharmacy (#40) | 1 claims-adjudication timeouts at 120 pharmacies (prescriptions) · 2 POS packet loss in 45 stores · 3 drug-inventory sync at 8 stores · 4 label printers · 5 "cvs.com TLS failing" alarm | 3/5 exact, 9/10 pairs in order |
+
+- **Both "website down" alarms were checked from outside.** The TLS certificate was valid (NetWire SSL Verification) and DNS resolved (Nightshift DNS Records) for www.walmart.com and www.cvs.com, with receipts, so the agent treated each alarm as a probe or regional fault inside the estate.
+- **The one miss:** the agent ranked each confirmed false alarm below a real but minor outage (guest Wi-Fi, label printers). We had written it one place higher.
+- **Found on the way:**
+  - the router's default answer for these checks was a generic model's free text, which was refused;
+  - `SERVER_UPTIME_MONITOR_GENERAL` and `API_HEALTH_CHECK_GENERAL` were only "registered" on the node (no input schema), so nothing could be bought for them;
+  - the inputs now follow the node's published schemas (`host` for TLS; `name` and `record_type` for DNS).
