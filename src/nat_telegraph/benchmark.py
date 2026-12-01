@@ -45,7 +45,8 @@ MATCH_KEYS = ("matched", "is_match", "match", "sanctioned", "is_sanctioned", "li
 EVAL_KEYS = ("correct", "is_correct", "accurate", "is_accurate", "passed", "pass", "valid", "supported", "factual")
 EVAL_WORDS = {"correct": True, "accurate": True, "pass": True, "supported": True, "true": True, "valid": True,
               "incorrect": False, "inaccurate": False, "fail": False, "unsupported": False, "false": False,
-              "invalid": False, "wrong": False}
+              "invalid": False, "wrong": False,
+              "excellent": True, "good": True, "poor": False, "fails": False}
 
 
 def _strings(o: Any) -> list[str]:
@@ -69,7 +70,7 @@ def extract(result: Any, expect: float | bool | str, check: str = "") -> float |
         for k in EVAL_KEYS:
             if isinstance(result.get(k), bool):
                 return result[k]
-        for k in ("verdict", "label", "result", "assessment"):
+        for k in ("verdict", "rating", "label", "result", "assessment"):
             v = result.get(k)
             if isinstance(v, str) and v.strip().lower() in EVAL_WORDS:
                 return EVAL_WORDS[v.strip().lower()]
@@ -112,7 +113,10 @@ def run(workload: dict[str, Any], client: TelegraphClient) -> dict[str, Any]:
             except SpendRefused as e:
                 rows.append({"task": task["id"], "provider": provider, "outcome": "not_bought", "note": str(e)})
                 continue
-            if not a["usable"]:
+            # For answer-checking tasks a readable verdict is the whole answer, so empty
+            # side fields (errors, strengths) do not make it unusable.
+            verdict = extract(a["result"], expect, task.get("check", "")) if task.get("check") == "eval" else None
+            if not a["usable"] and verdict is None:
                 outcome = "unusable"
                 got = None
             else:

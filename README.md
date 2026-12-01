@@ -92,3 +92,12 @@ The full table is in `results/finance-ops-2026-12-01.md`. The rows and receipts 
 - **TxLens (9002) screened Rosoboronexport as `matched: false`.** The entity is on the OFAC SDN list as ROSOBORONEKSPORT OAO. That is a missed sanctioned entity. The evidence gate refused the answer because most of its fields were empty, so an agent using this package would not have acted on it.
 - **Cp Coinbase (190069) answered an ETH price request with BTC's price** ($59,552). The extractor counted it as unreadable, not usable. Strictly, it is a wrong answer. For BTC, Cp Coinbase was not reachable directly, so nothing was charged.
 - **OFAC SDN Entity Screen (78021)** returned a mostly empty answer for Siemens AG. The gate refused it.
+
+### Answer-checking run (1 Dec 2026, 09:21 UTC), LLM_OUTPUT_EVALUATION, 24 paid asks
+
+Four model outputs whose correctness is settled (two right, two wrong), sent to six providers. Each provider's verdict is read from `correct`/`verdict`/`rating`; Excellent or Good counts as "correct", Poor or Fails as "incorrect".
+
+- ChainSight (302), AssistWire General (76441), TxLens (9002), the router's pick and PREFLIGHT (20260828, ours, related party): **4/4** at $0.0100 per correct verdict.
+- AssistWire LLM Output Evaluation (7441): **2/4**. On the two wrong outputs it gave no verdict: it answered the question itself and said no output was provided.
+
+The first attempt on 30 Nov used the wrong parameter names (`prompt` instead of `task`) and is not counted. See `results/model-economy-eval-2026-12-01.md`.
