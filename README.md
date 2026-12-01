@@ -93,11 +93,33 @@ The full table is in `results/finance-ops-2026-12-01.md`. The rows and receipts 
 - **Cp Coinbase (190069) answered an ETH price request with BTC's price** ($59,552). The extractor counted it as unreadable, not usable. Strictly, it is a wrong answer. For BTC, Cp Coinbase was not reachable directly, so nothing was charged.
 - **OFAC SDN Entity Screen (78021)** returned a mostly empty answer for Siemens AG. The gate refused it.
 
-### Answer-checking run (1 Dec 2026, 09:21 UTC), LLM_OUTPUT_EVALUATION, 24 paid asks
+## Network service assurance (Statseeker use case #44)
 
-Four model outputs whose correctness is settled (two right, two wrong), sent to six providers. Each provider's verdict is read from `correct`/`verdict`/`rating`; Excellent or Good counts as "correct", Poor or Fails as "incorrect".
+`python -m nat_telegraph.sla_assure --claims sla/claims.json --contracts sla/contracts.json --out results/X.json`
 
-- ChainSight (302), AssistWire General (76441), TxLens (9002), the router's pick and PREFLIGHT (20260828, ours, related party): **4/4** at $0.0100 per correct verdict.
-- AssistWire LLM Output Evaluation (7441): **2/4**. On the two wrong outputs it gave no verdict: it answered the question itself and said no output was provided.
+Decides whether a customer's service-credit claim is valid. For each claim the agent:
 
-The first attempt on 30 Nov used the wrong parameter names (`prompt` instead of `task`) and is not counted. See `results/model-economy-eval-2026-12-01.md`.
+1. reads the provider's **own public incident record** (Statuspage API, live);
+2. applies the contract in code: covered components, which incident impacts count as downtime, the availability target and the credit tiers;
+3. compares the result with the customer's monitoring;
+4. buys second opinions from Telegraph's `SLA_COMPLIANCE_GENERAL` specialists.
+
+The decision stays in code. A specialist that disagrees for the same month flags the claim for review. An opinion about a different period doesn't count.
+
+**Run of 2 Dec 2026** (Sepolia, test USDC, 11 paid asks, $0.09). The incidents are real; the **contracts are sample terms, not the providers' actual SLAs**; the customer monitoring is simulated.
+
+| Claim | Decision | Why |
+|---|---|---|
+| Cloudflare Magic Transit, 24 Nov | **VALID**, 50% ($4,000) | A real 1,247-minute major incident: 97.11% availability against a 99.99% target |
+| Dashboard outage under the Magic Transit contract | **INVALID** | Dashboard isn't a covered component |
+| Cloudflare R2 500 errors | **INVALID** | Every R2 incident in November was "minor" (degradation); the contract counts major and critical only |
+| GitHub Git/API, claiming 25% | **PARTIAL**, 10% ($2,100) | 177 counted minutes, 99.59%: 10% owed, not 25% |
+| GitHub API, customer probes saw 360 min | **VALID**, 10% | The provider's record counts 177 min; the gap is flagged for a look |
+| DigitalOcean SFO3 errors | **INVALID** | One minor incident; nothing counted |
+
+What the specialists said:
+- **TxLens** reports GitHub API Requests at **99.924%** for November (met). Our sample contract counts every minute of a major or critical incident as full downtime (99.59%). Both GitHub claims are therefore marked **REVIEW** before paying out.
+- **Statuspage SLA Auditor (7410311)** always answers for the last 90 days, not the claimed month, so its verdicts aren't counted. It also refused component names such as "Git Operations".
+- **ChainSight (302)** returned empty fields every time.
+
+Full table: `results/sla-assurance-2026-12-02.md`.

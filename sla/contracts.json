@@ -1,0 +1,17 @@
+{
+  "_note": "Sample contract terms for the demonstration. They are NOT the providers' actual SLAs. Incidents are read live from each provider's public status page.",
+  "contracts": [
+    {"id": "cf-magic-transit", "provider": "Cloudflare", "service": "Magic Transit", "status_host": "www.cloudflarestatus.com",
+     "covered_components": ["Magic Transit"], "counted_impacts": ["major", "critical"], "target_pct": 99.99,
+     "credit_tiers": [[99.99, 10], [99.9, 25], [99.0, 50]], "monthly_fee_usd": 8000},
+    {"id": "cf-r2", "provider": "Cloudflare", "service": "R2 object storage", "status_host": "www.cloudflarestatus.com",
+     "covered_components": ["R2"], "counted_impacts": ["major", "critical"], "target_pct": 99.9,
+     "credit_tiers": [[99.9, 10], [99.0, 25]], "monthly_fee_usd": 3000},
+    {"id": "gh-enterprise", "provider": "GitHub", "service": "Enterprise Cloud (Git and API)", "status_host": "www.githubstatus.com",
+     "covered_components": ["Git Operations", "API Requests"], "counted_impacts": ["major", "critical"], "target_pct": 99.9,
+     "credit_tiers": [[99.9, 10], [99.0, 25]], "monthly_fee_usd": 21000},
+    {"id": "do-sfo3", "provider": "DigitalOcean", "service": "SFO3 region", "status_host": "status.digitalocean.com",
+     "covered_components": ["SFO3"], "counted_impacts": ["major", "critical"], "target_pct": 99.99,
+     "credit_tiers": [[99.99, 10], [99.9, 25]], "monthly_fee_usd": 5000}
+  ]
+}

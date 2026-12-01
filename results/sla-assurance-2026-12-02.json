@@ -1,0 +1,447 @@
+{
+  "run_at": "2026-12-01T23:01:05Z",
+  "spent_usd": 0.09,
+  "note": "Contracts are sample terms, not the providers' actual SLAs. Incidents are the providers' own public records, read live.",
+  "rows": [
+    {
+      "claim": {
+        "id": "mt-outage",
+        "contract": "cf-magic-transit",
+        "month": "2026-11",
+        "component": "Magic Transit",
+        "claimed_credit_pct": 50,
+        "says": "Magic Transit degraded for about 20 hours on 24 Nov.",
+        "customer_monitoring": {
+          "source": "simulated Statseeker ping/interface samples",
+          "outage_minutes": 1250
+        }
+      },
+      "contract": "cf-magic-transit",
+      "decision": "VALID",
+      "credit_pct": 50,
+      "credit_usd": 4000.0,
+      "reason": "Availability 97.1133% is below 99.99%: 50% credit owed.",
+      "monitoring_note": null,
+      "counted_minutes": 1247.1,
+      "availability_pct": 97.1133,
+      "incidents": [
+        {
+          "name": "Magic Transit Degraded Performance",
+          "impact": "major",
+          "start": "2026-11-24T11:29:22.902Z",
+          "end": "2026-11-25T08:16:26.220Z",
+          "minutes": 1247.1,
+          "components": [
+            "Magic Transit"
+          ],
+          "url": "https://www.cloudflarestatus.com/incidents/no721jcnlrbh"
+        }
+      ],
+      "second_opinions": [
+        {
+          "asked": "router",
+          "served_by": "302",
+          "served_by_name": "ChainSight \u2014 Universal Intelligence & Data Oracle",
+          "usable": false,
+          "problem": "most fields are empty (compliant, service, sla_target_pct, uptime_pct)",
+          "met": null,
+          "result": {
+            "service": null,
+            "uptime_pct": null,
+            "sla_target_pct": null,
+            "compliant": null,
+            "period": "November 2026"
+          },
+          "receipt_hash": "0x5089cbf425b924d17d078d691d63429a8247a8f0e243334269e490409499fe1b",
+          "cost_usd": 0.01,
+          "latency_ms": 7161,
+          "related_party": false,
+          "agrees": null
+        },
+        {
+          "asked": "7410311",
+          "served_by": "7410311",
+          "served_by_name": "Statuspage SLA Auditor",
+          "usable": true,
+          "problem": null,
+          "met": false,
+          "result": {
+            "service": "Cloudflare Magic Transit",
+            "uptime_pct": 99.0378,
+            "sla_target_pct": 100,
+            "compliant": false,
+            "period": "last 90 days"
+          },
+          "receipt_hash": "0x38facda41f9ebcad457a716188a92bd3b61fb4ddd3c1c648519422a14cc927a5",
+          "cost_usd": 0.01,
+          "latency_ms": 3962,
+          "related_party": false,
+          "agrees": null,
+          "note": "answered for 'last 90 days', not November 2026"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "id": "mt-dashboard",
+        "contract": "cf-magic-transit",
+        "month": "2026-11",
+        "component": "Dashboard",
+        "claimed_credit_pct": 10,
+        "says": "The Cloudflare dashboard was down on 26 Nov.",
+        "customer_monitoring": {
+          "source": "simulated",
+          "outage_minutes": 133
+        }
+      },
+      "contract": "cf-magic-transit",
+      "decision": "INVALID",
+      "credit_pct": 0,
+      "credit_usd": 0.0,
+      "reason": "Dashboard is not covered by this contract (covers Magic Transit).",
+      "counted_minutes": 0,
+      "availability_pct": null,
+      "incidents": [],
+      "unneeded_opinions": [
+        {
+          "asked": "router",
+          "served_by": "302",
+          "served_by_name": "ChainSight \u2014 Universal Intelligence & Data Oracle",
+          "usable": false,
+          "problem": "most fields are empty (compliant, sla_target_pct, uptime_pct)",
+          "met": null,
+          "result": {
+            "service": "Cloudflare Magic Transit",
+            "uptime_pct": null,
+            "sla_target_pct": null,
+            "compliant": null,
+            "period": "November 2026"
+          },
+          "receipt_hash": "0xeb223866fba2e5084bf8aea9264b77039569f99276bac4fb1305b9a6a31afe56",
+          "cost_usd": 0.01,
+          "latency_ms": 7772,
+          "related_party": false,
+          "agrees": null
+        },
+        {
+          "asked": "7410311",
+          "served_by": "7410311",
+          "served_by_name": "Statuspage SLA Auditor",
+          "usable": true,
+          "problem": null,
+          "met": false,
+          "result": {
+            "service": "Cloudflare Magic Transit",
+            "uptime_pct": 99.0378,
+            "sla_target_pct": 100,
+            "compliant": false,
+            "period": "last 90 days"
+          },
+          "receipt_hash": "0x6d2b720dc561c89406d8056df9b74389e87b0588c6afd5f7c33b848105cd08ef",
+          "cost_usd": 0.01,
+          "latency_ms": 1769,
+          "related_party": false,
+          "agrees": false
+        }
+      ],
+      "second_opinions": [],
+      "note_opinions": "Bought before the fix; coverage is settled by the contract, so these asks were unnecessary and are not counted."
+    },
+    {
+      "claim": {
+        "id": "r2-errors",
+        "contract": "cf-r2",
+        "month": "2026-11",
+        "component": "R2",
+        "claimed_credit_pct": 10,
+        "says": "R2 returned 500 errors on 30 Nov.",
+        "customer_monitoring": {
+          "source": "simulated",
+          "outage_minutes": 52
+        }
+      },
+      "contract": "cf-r2",
+      "decision": "INVALID",
+      "credit_pct": 0,
+      "credit_usd": 0.0,
+      "reason": "Counted availability 100.0% meets the 99.9% target; incidents of impact outside ['major', 'critical'] or on other components don't count.",
+      "monitoring_note": null,
+      "counted_minutes": 0.0,
+      "availability_pct": 100.0,
+      "incidents": [],
+      "second_opinions": [
+        {
+          "asked": "router",
+          "served_by": "302",
+          "served_by_name": "ChainSight \u2014 Universal Intelligence & Data Oracle",
+          "usable": false,
+          "problem": "most fields are empty (compliant, sla_target_pct, uptime_pct)",
+          "met": null,
+          "result": {
+            "service": "Cloudflare R2 object storage",
+            "uptime_pct": null,
+            "sla_target_pct": null,
+            "compliant": null,
+            "period": "November 2026"
+          },
+          "receipt_hash": "0xfe0d5c570491d56aa85e3bca6c811932e212af5f2cab991436bb50ead76d941d",
+          "cost_usd": 0.01,
+          "latency_ms": 7429,
+          "related_party": false,
+          "agrees": null
+        },
+        {
+          "asked": "7410311",
+          "served_by": "7410311",
+          "served_by_name": null,
+          "usable": false,
+          "problem": "miner error 400 [unknown_component]: 'R2 object storage' matches no Cloudflare status-page component",
+          "met": null,
+          "result": null,
+          "receipt_hash": null,
+          "cost_usd": null,
+          "latency_ms": 2142,
+          "related_party": false,
+          "agrees": null
+        }
+      ]
+    },
+    {
+      "claim": {
+        "id": "gh-overclaim",
+        "contract": "gh-enterprise",
+        "month": "2026-11",
+        "component": "Git Operations",
+        "claimed_credit_pct": 25,
+        "says": "Git and API outages on 4 and 25 Nov.",
+        "customer_monitoring": {
+          "source": "simulated",
+          "outage_minutes": 180
+        }
+      },
+      "contract": "gh-enterprise",
+      "decision": "PARTIAL",
+      "credit_pct": 10,
+      "credit_usd": 2100.0,
+      "reason": "Owed 10% (availability 99.59%), not the 25% claimed.",
+      "monitoring_note": null,
+      "counted_minutes": 177.1,
+      "availability_pct": 99.59,
+      "incidents": [
+        {
+          "name": "Investigating degraded experiences across GitHub products",
+          "impact": "critical",
+          "start": "2026-11-25T15:55:19.609Z",
+          "end": "2026-11-25T16:52:16.287Z",
+          "minutes": 56.9,
+          "components": [
+            "API Requests",
+            "Git Operations"
+          ],
+          "url": "https://stspg.io/5qj9j0p5g4cr"
+        },
+        {
+          "name": "Incident with Pull Requests, Git Operations and Issues",
+          "impact": "major",
+          "start": "2026-11-04T09:49:55.685Z",
+          "end": "2026-11-04T11:50:06.424Z",
+          "minutes": 120.2,
+          "components": [
+            "API Requests",
+            "Git Operations"
+          ],
+          "url": "https://stspg.io/18blsgwnbyy6"
+        }
+      ],
+      "second_opinions": [
+        {
+          "asked": "router",
+          "served_by": "9002",
+          "served_by_name": "TxLens",
+          "usable": true,
+          "problem": null,
+          "met": true,
+          "result": {
+            "service": "GitHub API Requests",
+            "uptime_pct": 99.924,
+            "sla_target_pct": 99.9,
+            "compliant": true,
+            "period": "November 2026"
+          },
+          "receipt_hash": "0xaf4eee2c23a51a8b27714e4369f55e0860973869b3e2471ee4db20d792c210c8",
+          "cost_usd": 0.01,
+          "latency_ms": 6618,
+          "related_party": false,
+          "agrees": false
+        },
+        {
+          "asked": "7410311",
+          "served_by": "7410311",
+          "served_by_name": null,
+          "usable": false,
+          "problem": "miner error 400 [unknown_component]: 'Git Operations, API Requests' matches no GitHub status-page component",
+          "met": null,
+          "result": null,
+          "receipt_hash": null,
+          "cost_usd": null,
+          "latency_ms": 2471,
+          "related_party": false,
+          "agrees": null
+        }
+      ],
+      "review": "A paid specialist disagrees for the same month; a person should compare the counting rules before paying out."
+    },
+    {
+      "claim": {
+        "id": "gh-monitoring-gap",
+        "contract": "gh-enterprise",
+        "month": "2026-11",
+        "component": "API Requests",
+        "claimed_credit_pct": 10,
+        "says": "Our probes saw the API down for 6 hours in November.",
+        "customer_monitoring": {
+          "source": "simulated",
+          "outage_minutes": 360
+        }
+      },
+      "contract": "gh-enterprise",
+      "decision": "VALID",
+      "credit_pct": 10,
+      "credit_usd": 2100.0,
+      "reason": "Availability 99.59% is below 99.9%: 10% credit owed.",
+      "monitoring_note": "Customer monitoring saw 360 min; the provider's record counts 177 min. Credit uses the provider's record; the gap needs a look.",
+      "counted_minutes": 177.1,
+      "availability_pct": 99.59,
+      "incidents": [
+        {
+          "name": "Investigating degraded experiences across GitHub products",
+          "impact": "critical",
+          "start": "2026-11-25T15:55:19.609Z",
+          "end": "2026-11-25T16:52:16.287Z",
+          "minutes": 56.9,
+          "components": [
+            "API Requests",
+            "Git Operations"
+          ],
+          "url": "https://stspg.io/5qj9j0p5g4cr"
+        },
+        {
+          "name": "Incident with Pull Requests, Git Operations and Issues",
+          "impact": "major",
+          "start": "2026-11-04T09:49:55.685Z",
+          "end": "2026-11-04T11:50:06.424Z",
+          "minutes": 120.2,
+          "components": [
+            "API Requests",
+            "Git Operations"
+          ],
+          "url": "https://stspg.io/18blsgwnbyy6"
+        }
+      ],
+      "second_opinions": [
+        {
+          "asked": "router",
+          "served_by": "9002",
+          "served_by_name": "TxLens",
+          "usable": true,
+          "problem": null,
+          "met": true,
+          "result": {
+            "service": "GitHub API Requests",
+            "uptime_pct": 99.924,
+            "sla_target_pct": 99.9,
+            "compliant": true,
+            "period": "November 2026"
+          },
+          "receipt_hash": "0xfadd4a13fff8dd922ef05392d49f562e08cff74e7d178635fcc2077711010322",
+          "cost_usd": 0.01,
+          "latency_ms": 7469,
+          "related_party": false,
+          "agrees": false
+        },
+        {
+          "asked": "7410311",
+          "served_by": "7410311",
+          "served_by_name": null,
+          "usable": false,
+          "problem": "miner error 400 [unknown_component]: 'Git Operations, API Requests' matches no GitHub status-page component",
+          "met": null,
+          "result": null,
+          "receipt_hash": null,
+          "cost_usd": null,
+          "latency_ms": 772,
+          "related_party": false,
+          "agrees": null
+        }
+      ],
+      "review": "A paid specialist disagrees for the same month; a person should compare the counting rules before paying out."
+    },
+    {
+      "claim": {
+        "id": "do-sfo3",
+        "contract": "do-sfo3",
+        "month": "2026-11",
+        "component": "SFO3",
+        "claimed_credit_pct": 10,
+        "says": "Error rates in SFO3 for 13 hours on 19 Nov.",
+        "customer_monitoring": {
+          "source": "simulated",
+          "outage_minutes": 800
+        }
+      },
+      "contract": "do-sfo3",
+      "decision": "INVALID",
+      "credit_pct": 0,
+      "credit_usd": 0.0,
+      "reason": "Counted availability 100.0% meets the 99.99% target; incidents of impact outside ['major', 'critical'] or on other components don't count.",
+      "monitoring_note": null,
+      "counted_minutes": 0.0,
+      "availability_pct": 100.0,
+      "incidents": [],
+      "second_opinions": [
+        {
+          "asked": "router",
+          "served_by": "302",
+          "served_by_name": "ChainSight \u2014 Universal Intelligence & Data Oracle",
+          "usable": false,
+          "problem": "most fields are empty (compliant, sla_target_pct, uptime_pct)",
+          "met": null,
+          "result": {
+            "service": "DigitalOcean",
+            "uptime_pct": null,
+            "sla_target_pct": null,
+            "compliant": null,
+            "period": "November 2026"
+          },
+          "receipt_hash": "0xb04d701a6e9bb9f158cc6dbef25f7bd479d6219784b402b5426e4819a66e3260",
+          "cost_usd": 0.01,
+          "latency_ms": 6182,
+          "related_party": false,
+          "agrees": null
+        },
+        {
+          "asked": "7410311",
+          "served_by": "7410311",
+          "served_by_name": "Statuspage SLA Auditor",
+          "usable": true,
+          "problem": null,
+          "met": true,
+          "result": {
+            "service": "DigitalOcean SFO3",
+            "uptime_pct": 100,
+            "sla_target_pct": 99.99,
+            "compliant": true,
+            "period": "last 90 days"
+          },
+          "receipt_hash": "0x918b11dee73ed5b194bb8b9496c2b370856f3328f4ec7de09f9b92be2bfaaf54",
+          "cost_usd": 0.01,
+          "latency_ms": 3724,
+          "related_party": false,
+          "agrees": null,
+          "note": "answered for 'last 90 days', not November 2026"
+        }
+      ]
+    }
+  ],
+  "rejudged": "Agreement re-judged from the stored answers: an opinion counts only if it answers for the claimed month. Nothing was bought again."
+}

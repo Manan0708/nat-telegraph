@@ -1,0 +1,17 @@
+{
+  "_note": "Customer credit claims for November 2026, each built on a real public incident. customer_monitoring is a Statseeker-style summary of the customer's own probes, simulated for the demonstration.",
+  "claims": [
+    {"id": "mt-outage", "contract": "cf-magic-transit", "month": "2026-11", "component": "Magic Transit", "claimed_credit_pct": 50,
+     "says": "Magic Transit degraded for about 20 hours on 24 Nov.", "customer_monitoring": {"source": "simulated Statseeker ping/interface samples", "outage_minutes": 1250}},
+    {"id": "mt-dashboard", "contract": "cf-magic-transit", "month": "2026-11", "component": "Dashboard", "claimed_credit_pct": 10,
+     "says": "The Cloudflare dashboard was down on 26 Nov.", "customer_monitoring": {"source": "simulated", "outage_minutes": 133}},
+    {"id": "r2-errors", "contract": "cf-r2", "month": "2026-11", "component": "R2", "claimed_credit_pct": 10,
+     "says": "R2 returned 500 errors on 30 Nov.", "customer_monitoring": {"source": "simulated", "outage_minutes": 52}},
+    {"id": "gh-overclaim", "contract": "gh-enterprise", "month": "2026-11", "component": "Git Operations", "claimed_credit_pct": 25,
+     "says": "Git and API outages on 4 and 25 Nov.", "customer_monitoring": {"source": "simulated", "outage_minutes": 180}},
+    {"id": "gh-monitoring-gap", "contract": "gh-enterprise", "month": "2026-11", "component": "API Requests", "claimed_credit_pct": 10,
+     "says": "Our probes saw the API down for 6 hours in November.", "customer_monitoring": {"source": "simulated", "outage_minutes": 360}},
+    {"id": "do-sfo3", "contract": "do-sfo3", "month": "2026-11", "component": "SFO3", "claimed_credit_pct": 10,
+     "says": "Error rates in SFO3 for 13 hours on 19 Nov.", "customer_monitoring": {"source": "simulated", "outage_minutes": 800}}
+  ]
+}
