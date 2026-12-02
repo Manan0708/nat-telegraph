@@ -95,6 +95,8 @@ The full table is in `results/finance-ops-2026-12-01.md`. The rows and receipts 
 
 ## Network service assurance (Statseeker use case #44)
 
+**Walkthrough (0:40):** https://youtu.be/am8Mp25yEpA
+
 `python -m nat_telegraph.sla_assure --claims sla/claims.json --contracts sla/contracts.json --out results/X.json`
 
 Decides whether a customer's service-credit claim is valid. For each claim the agent:
@@ -125,6 +127,8 @@ What the specialists said:
 Full table: `results/sla-assurance-2026-12-02.md`.
 
 ## Retail and pharmacy network continuity (Statseeker use cases #39 Walmart, #40 CVS)
+
+**Walkthrough (0:35):** https://youtu.be/ZttKyh63u0Y
 
 `python -m nat_telegraph.continuity --scenario continuity/walmart.json --out results/X.json`
 
